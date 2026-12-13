@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AetherGrand — 擬真三角鋼琴演奏廳</title>
+  <!-- Tone.js 專業音頻引擎 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- 獨立樣式表 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. 全屏背景圖層（請將自定義背景圖命名為 piano-bg.jpg 放在同一資料夾） -->
+  <div id="bg-image-layer"></div>
+  <div id="bg-overlay"></div>
+
+  <!-- 2. 背景微光粒子特效層 -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- 主應用容器 -->
+  <div id="app-container">
+    <!-- 頂部控制欄 -->
+    <header class="top-bar glass-panel">
+      <div class="brand-title">
+        <h1>AetherGrand</h1>
+        <span id="audio-status" class="status-badge">
+          <span id="status-dot" class="status-dot loading"></span>
+          <span id="status-text">點擊琴鍵或等待載入鋼琴音色...</span>
+        </span>
+      </div>
+
+      <div class="controls-group">
+        <!-- 延音踏板（Sustain Pedal）開關：點擊切換，電腦端也可按住 Space 鍵 -->
+        <button id="sustain-pedal-btn" class="btn" type="button" title="延音踏板（電腦可按住空白鍵 Space）">
+          <span id="sustain-btn-text">🦶 延音踏板：關</span>
+        </button>
+        
+        <!-- 琴鍵大小調節滑塊 -->
+        <label class="control-item" title="調整琴鍵寬度與高度">
+          <span>琴鍵大小</span>
+          <input id="key-scale-slider" type="range" min="0.65" max="1.6" step="0.05" value="1" />
+          <span id="key-scale-value">100%</span>
+        </label>
+
+        <!-- 新增：音區快速跳轉放進頂部控制欄 -->
+        <nav class="octave-nav control-item" aria-label="音區快速跳轉">
+          <span>音區</span>
+          <button class="oct-btn" type="button" data-note="A0">A0</button>
+          <button class="oct-btn" type="button" data-note="C2">C2</button>
+          <button class="oct-btn" type="button" data-note="C4">C4</button>
+          <button class="oct-btn" type="button" data-note="C6">C6</button>
+          <button class="oct-btn" type="button" data-note="C8">C8</button>
+        </nav>
+
+        <!-- 電腦端：按鍵綁定模式開關 -->
+        <button id="toggle-bind-mode-btn" class="btn btn-gold desktop-only" type="button">
+          <span>⌨️ 按鍵綁定模式：關</span>
+        </button>
+
+        <!-- 電腦端：清空綁定 / 恢復默認 -->
+        <button id="clear-bindings-btn" class="btn desktop-only" type="button" title="清空所有鍵盤綁定">
+          清空綁定
+        </button>
+        <button id="reset-bindings-btn" class="btn desktop-only" type="button" title="恢復默認鍵盤映射">
+          恢復默認
+        </button>
+
+        <!-- 錄音控制按鈕與計時器 -->
+        <button id="record-toggle-btn" class="btn btn-record" type="button">
+          <span class="rec-dot"></span>
+          <span id="record-btn-text">開始錄音</span>
+        </button>
+        <span id="record-timer" class="control-item" style="font-variant-numeric: tabular-nums;">00:00</span>
+
+        <!-- 錄音列表抽屜開關 -->
+        <button id="toggle-recordings-btn" class="btn" type="button">
+          <span>🎵 我的錄音 (<span id="rec-count">0</span>)</span>
+        </button>
+      </div>
+    </header>
+
+
+
+    <!-- 擬真 88 鍵鋼琴主舞台 -->
+    <main class="piano-stage">
+      <div id="binding-banner" class="desktop-only" style="margin-bottom: 10px;">
+        <span id="binding-instruction">綁定模式已開啟：請先用滑鼠點擊一個琴鍵，再按下鍵盤按鍵。</span>
+      </div>  
+      <div class="piano-cabinet">
+        <div class="felt-strip"></div>
+        <div id="piano-scroll-wrapper">
+          <div id="piano-keyboard" role="group" aria-label="88鍵擬真鋼琴"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 錄音管理抽屜面板 -->
+  <aside id="recordings-drawer" class="glass-panel" aria-label="我的錄音列表">
+    <div class="drawer-header">
+      <h3>我的純淨內錄列表</h3>
+      <button id="close-drawer-btn" class="btn" type="button">✕</button>
+    </div>
+    <div id="recordings-list">
+      <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 16px 0;">
+        尚無錄音記錄，點擊上方「開始錄音」即可錄製純淨鋼琴音頻。
+      </p>
+    </div>
+  </aside>
+
+  <!-- 手機直向提示 -->
+  <div id="orientation-hint">💡 建議將手機轉為橫屏，獲得更寬廣的琴鍵視野</div>
+
+  <!-- 獨立 JavaScript 模組 -->
+  <script src="js/particles.js"></script>
+  <script src="js/piano-engine.js"></script>
+  <script src="js/input-and-record.js"></script>
+</body>
+</html>

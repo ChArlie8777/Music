@@ -1,0 +1,592 @@
+/* style.css — AetherGrand 暗黑磨砂玻璃與擬真 88 鍵鋼琴樣式 */
+
+:root {
+  --white-key-w: 44px;
+  --white-key-h: 210px;
+  --black-key-w: 28px;
+  --black-key-h: 132px;
+  --glass-bg: rgba(18, 20, 26, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --accent-gold: #e2b857;
+  --accent-gold-glow: rgba(226, 184, 87, 0.35);
+  --accent-cyan: #4fd1c5;
+  --danger-red: #f56565;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #090a0f;
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 1. 自定義全屏背景圖層：請將背景圖命名為 piano-bg.jpg 放在與 index.html 同目錄 */
+#bg-image-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("image/piano-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #0d1017;
+  filter: brightness(0.95) contrast(1.05);
+  transition: transform 0.5s ease;
+}
+
+/* 半透明黑色遮罩以確保對比度與閱讀清晰度 */
+#bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(12, 14, 20, 0.25) 0%,
+    rgba(6, 7, 11, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
+/* 2. 背景微光粒子特效畫布 */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 主應用容器 */
+#app-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 磨砂玻璃通用面板 */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* 頂部控制欄 */
+header.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  margin: 12px 16px 0 16px;
+  border-radius: 14px;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-title h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-gold);
+  background: linear-gradient(135deg, #ffffff 20%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.status-badge {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--accent-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+.status-dot.loading {
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px var(--accent-gold);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+input[type="range"] {
+  accent-color: var(--accent-gold);
+  cursor: pointer;
+  width: 85px;
+}
+
+button.btn {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+button.btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+button.btn:active {
+  transform: scale(0.97);
+}
+
+button.btn-gold {
+  background: rgba(226, 184, 87, 0.18);
+  border-color: rgba(226, 184, 87, 0.45);
+  color: #fce5a6;
+}
+
+button.btn-gold.active {
+  background: var(--accent-gold);
+  color: #111111;
+  font-weight: 600;
+  box-shadow: 0 0 15px var(--accent-gold-glow);
+}
+
+button.btn-record.recording {
+  background: rgba(245, 101, 101, 0.25);
+  border-color: var(--danger-red);
+  color: #feb2b2;
+  animation: recGlow 1.5s infinite;
+}
+
+@keyframes recGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(245, 101, 101, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(245, 101, 101, 0.7);
+  }
+}
+
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger-red);
+}
+
+/* 中部功能區：快捷跳轉 + 綁定狀態提示 */
+.mid-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.octave-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.octave-nav span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.oct-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oct-btn:hover {
+  background: rgba(226, 184, 87, 0.22);
+  border-color: var(--accent-gold);
+}
+
+#binding-banner {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgba(226, 184, 87, 0.16);
+  border: 1px solid var(--accent-gold);
+  font-size: 0.82rem;
+  color: #fef08a;
+}
+
+#binding-banner.visible {
+  display: flex;
+}
+
+/* 鋼琴主舞台區域 */
+.piano-stage {
+  width: 100%;
+  padding: 10px 16px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.piano-cabinet {
+  width: 100%;
+  border-radius: 16px;
+  padding: 14px 10px 12px 10px;
+  background: linear-gradient(180deg, rgba(24, 26, 34, 0.92) 0%, rgba(12, 13, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* 紅色呢絨裝飾條 */
+.felt-strip {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, #58111a, #9b1c2c, #58111a);
+  border-radius: 3px;
+  margin-bottom: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+#piano-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+  touch-action: pan-x;
+}
+
+#piano-scroll-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+#piano-scroll-wrapper::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+#piano-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(226, 184, 87, 0.45);
+  border-radius: 4px;
+}
+
+#piano-keyboard {
+  position: relative;
+  display: flex;
+  height: var(--white-key-h);
+  width: max-content;
+  margin: 0 auto;
+  touch-action: none;
+}
+
+/* 白鍵擬真樣式 */
+.key-white {
+  position: relative;
+  width: var(--white-key-w);
+  height: var(--white-key-h);
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 78%, #e5e7eb 100%);
+  border: 1px solid #9ca3af;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.12), 0 4px 6px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10px;
+  transition: transform 0.05s ease, background 0.05s ease, box-shadow 0.05s ease;
+  z-index: 1;
+}
+
+.key-white.active {
+  transform: translateY(3px) scaleY(0.992);
+  background: linear-gradient(180deg, #e2e8f0 0%, #fef3c7 85%, #fde68a 100%);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* 黑鍵擬真樣式 */
+.key-black {
+  position: absolute;
+  top: 0;
+  width: var(--black-key-w);
+  height: var(--black-key-h);
+  background: linear-gradient(180deg, #2d3139 0%, #16181d 82%, #090a0d 100%);
+  border: 1px solid #000000;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  box-shadow: inset 0 -4px 5px rgba(255, 255, 255, 0.12), 2px 5px 8px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 8px;
+  transition: transform 0.05s ease, background 0.05s ease;
+  z-index: 2;
+}
+
+.key-black.active {
+  transform: translateY(3px);
+  background: linear-gradient(180deg, #3f4451 0%, #272216 85%, #b48a28 100%);
+  box-shadow: inset 0 -2px 3px rgba(255, 255, 255, 0.15), 1px 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+/* 綁定選中待輸入狀態 */
+.key-white.waiting-bind,
+.key-black.waiting-bind {
+  outline: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 18px var(--accent-cyan);
+  z-index: 5;
+}
+
+/* 鍵帽提示與音名 */
+.key-bind-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  pointer-events: none;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.key-white .key-bind-label {
+  background: rgba(17, 24, 39, 0.1);
+  color: #1f2937;
+}
+
+.key-black .key-bind-label {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f9fafb;
+}
+
+.key-note-name {
+  font-size: 0.65rem;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.key-white .key-note-name {
+  color: #4b5563;
+}
+
+.key-black .key-note-name {
+  color: #9ca3af;
+}
+
+/* 錄音抽屜面板 */
+#recordings-drawer {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  max-height: 60vh;
+  border-radius: 14px;
+  padding: 14px;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#recordings-drawer.open {
+  display: flex;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+}
+
+.drawer-header h3 {
+  font-size: 0.95rem;
+  color: var(--accent-gold);
+}
+
+#recordings-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 44vh;
+}
+
+.rec-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rec-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.rec-name-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: 170px;
+  outline: none;
+}
+
+.rec-name-input:focus {
+  border-bottom-color: var(--accent-gold);
+}
+
+.rec-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.rec-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.rec-actions button {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+/* 手機橫屏建議提示框 */
+#orientation-hint {
+  display: none;
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: #fef08a;
+  background: rgba(17, 24, 39, 0.9);
+  border: 1px solid var(--accent-gold);
+  white-space: nowrap;
+}
+
+/* 移動端隱藏電腦鍵盤綁定元素 */
+body.is-mobile .desktop-only {
+  display: none !important;
+}
+
+/* 響應式適配 */
+@media (max-width: 768px) {
+  header.top-bar {
+    padding: 8px 12px;
+    margin: 8px 10px 0 10px;
+  }
+  .brand-title h1 {
+    font-size: 1rem;
+  }
+  .piano-stage {
+    padding: 6px 8px 12px 8px;
+  }
+  @media (orientation: portrait) {
+    #orientation-hint {
+      display: block;
+    }
+  }
+}
+
+button.btn.sustain-active {
+  background: rgba(79, 209, 197, 0.24);
+  border-color: var(--accent-cyan);
+  color: #e6fffa;
+  box-shadow: 0 0 14px rgba(79, 209, 197, 0.35);
+}
