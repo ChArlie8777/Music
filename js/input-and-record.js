@@ -32,6 +32,35 @@
   syncDeviceMode();
   window.addEventListener("resize", syncDeviceMode, { passive: true });
 
+  // 防止手機與平板雙擊放大（Double-tap zoom）及雙指捏合縮放
+  let lastTouchEndTime = 0;
+
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      if (!isMobile) return;
+      // 若點擊在按鈕或輸入框上，不攔截其正常點擊行為
+      if (e.target && e.target.closest("button, input, label, a")) {
+        return;
+      }
+      const now = Date.now();
+      if (now - lastTouchEndTime <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEndTime = now;
+    },
+    { passive: false }
+  );
+
+  // 阻止 iOS / 觸控瀏覽器多指手勢縮放（gesturestart）
+  document.addEventListener(
+    "gesturestart",
+    (e) => {
+      e.preventDefault();
+    },
+    { passive: false }
+  );
+
   // 2. 鍵盤映射管理（event.code -> note）
   let keyBindings = loadBindings();
   let isBindingMode = false;
