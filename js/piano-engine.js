@@ -181,6 +181,9 @@
     if (!sampler) {
       initAudioEngine();
     }
+    if (Tone.context && Tone.context.state === "suspended") {
+      await Tone.context.resume();
+    }
     if (!isAudioUnlocked) {
       await Tone.start();
       isAudioUnlocked = true;
