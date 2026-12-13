@@ -590,3 +590,42 @@ button.btn.sustain-active {
   color: #e6fffa;
   box-shadow: 0 0 14px rgba(79, 209, 197, 0.35);
 }
+
+/* 手機與平板畫面鎖定（防止雙擊放大、捏合縮放與意外上下滑動） */
+html,
+body,
+#app-container {
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+/* 確保背景圖層、遮罩與粒子畫布絕不攔截手機/平板的點擊與按鈕操作 */
+#bg-image-layer,
+#bg-overlay,
+#particle-canvas {
+  pointer-events: none !important;
+  touch-action: none;
+}
+
+/* 確保頂部控制欄、音區按鈕、踏板與錄音按鈕在手機/平板上都能正常點按 */
+header.top-bar,
+.controls-group,
+.octave-nav,
+button.btn,
+.oct-btn,
+#recordings-drawer,
+#recordings-drawer * {
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+/* 鋼琴琴鍵區保留多點觸控與滑音，並阻止瀏覽器預設縮放 */
+#piano-scroll-wrapper {
+  touch-action: pan-x;
+}
+
+#piano-keyboard,
+.key-white,
+.key-black {
+  touch-action: none;
+}
