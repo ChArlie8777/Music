@@ -193,23 +193,32 @@
   // 播放音符（按下）
   async function triggerNoteOn(note) {
     if (!note) return;
-    await ensureAudioStarted();
+    if (typeof Tone !== "undefined") {
+      try {
+        await Tone.start();
+        if (Tone.context && Tone.context.state === "suspended") {
+          await Tone.context.resume();
+        }
+      } catch (e) {
+        console.warn("音訊喚醒失敗：", e);
+      }
+    }
+    if (!sampler) {
+      initAudioEngine();
+    }
 
     const keyEl = keyElementsByNote.get(note);
     if (keyEl) {
       keyEl.classList.add("active");
     }
 
-    if (activeNotes.has(note)) {
+    if (activeNotes.has(note) && sampler) {
       sampler.triggerRelease(note, Tone.now());
     }
     activeNotes.add(note);
 
-    if (sampler && isSamplerReady) {
+    if (sampler) {
       sampler.triggerAttack(note, Tone.now(), 0.9);
-    } else if (sampler) {
-      // 即使部分採樣仍在載入中，Tone.Sampler 仍會自動用鄰近音高重採樣發聲
-      sampler.triggerAttack(note, Tone.now(), 0.85);
     }
   }
 
