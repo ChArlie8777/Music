@@ -32,24 +32,26 @@
   syncDeviceMode();
   window.addEventListener("resize", syncDeviceMode, { passive: true });
 
-  // 防止手機與平板雙擊放大（僅針對空白背景區域，不影響按鈕與琴鍵）
-  let lastTouchEndTime = 0;
+  // 防止手機與平板雙擊放大（放行按鈕、輸入框與整個鋼琴琴鍵區，確保琴鍵可正常連點）
+  let lastTapTime = 0;
 
   document.addEventListener(
-    "touchend",
+    "touchstart",
     (e) => {
       if (!isMobile) return;
       if (
         e.target &&
-        e.target.closest("button, input, label, a, #piano-keyboard, .piano-cabinet")
+        e.target.closest(
+          "button, input, label, a, select, textarea, #piano-keyboard, .piano-cabinet"
+        )
       ) {
         return;
       }
       const now = Date.now();
-      if (now - lastTouchEndTime <= 300) {
+      if (now - lastTapTime <= 350) {
         e.preventDefault();
       }
-      lastTouchEndTime = now;
+      lastTapTime = now;
     },
     { passive: false }
   );
