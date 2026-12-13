@@ -265,15 +265,15 @@
       }
     });
 
-    // 多點觸控開始
+    // 多點觸控開始（通用於所有手機/平板，不影響電腦滑鼠與鍵盤）
     keyboardEl.addEventListener(
       "touchstart",
       (e) => {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         for (let i = 0; i < e.changedTouches.length; i++) {
           const t = e.changedTouches[i];
           const elAtPoint = document.elementFromPoint(t.clientX, t.clientY);
-          const note = findNoteFromTarget(elAtPoint);
+          const note = findNoteFromTarget(elAtPoint) || findNoteFromTarget(t.target) || findNoteFromTarget(e.target);
           if (note) {
             activeTouches.set(t.identifier, note);
             engine.triggerNoteOn(note);
@@ -283,11 +283,11 @@
       { passive: false }
     );
 
-    // 多點觸控移動（支援滑音 Glissando）
+    // 多點觸控滑音（Glissando）
     keyboardEl.addEventListener(
       "touchmove",
       (e) => {
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         for (let i = 0; i < e.changedTouches.length; i++) {
           const t = e.changedTouches[i];
           const prevNote = activeTouches.get(t.identifier);
@@ -311,7 +311,7 @@
 
     // 多點觸控結束 / 取消
     function handleTouchEnd(e) {
-      e.preventDefault();
+      if (e.cancelable) e.preventDefault();
       for (let i = 0; i < e.changedTouches.length; i++) {
         const t = e.changedTouches[i];
         const prevNote = activeTouches.get(t.identifier);
