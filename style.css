@@ -591,14 +591,29 @@ button.btn.sustain-active {
   box-shadow: 0 0 14px rgba(79, 209, 197, 0.35);
 }
 
-/* 強制讓頂部控制列、按鈕與抽屜面板在最上層且可點按 */
+/* 封鎖手機與平板瀏覽器預設的雙擊放大與捏合縮放 */
+html,
+body,
+#app-container {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+/* 只有琴鍵橫向捲動區允許單指左右滑動 */
+#piano-scroll-wrapper {
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+
+/* 確保背景圖層、遮罩與粒子畫布絕不攔截點擊 */
 #bg-image-layer,
 #bg-overlay,
 #particle-canvas {
   pointer-events: none !important;
-  z-index: 0;
+  touch-action: none;
 }
 
+/* 確保控制列與按鈕可正常點擊 */
 header.top-bar,
 .controls-group,
 .octave-nav,
@@ -610,4 +625,19 @@ button.btn,
   z-index: 50;
   pointer-events: auto !important;
   touch-action: manipulation;
+}
+
+/* 確保鋼琴主舞台與黑白琴鍵可正常觸控與快速連點 */
+.piano-stage,
+.piano-cabinet,
+#piano-keyboard,
+.key-white,
+.key-black {
+  position: relative;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+}
+
+.key-black {
+  position: absolute;
 }
