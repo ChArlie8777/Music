@@ -32,15 +32,17 @@
   syncDeviceMode();
   window.addEventListener("resize", syncDeviceMode, { passive: true });
 
-  // 防止手機與平板雙擊放大（Double-tap zoom）及雙指捏合縮放
+  // 防止手機與平板雙擊放大（僅針對空白背景區域，不影響按鈕與琴鍵）
   let lastTouchEndTime = 0;
 
   document.addEventListener(
     "touchend",
     (e) => {
       if (!isMobile) return;
-      // 若點擊在按鈕或輸入框上，不攔截其正常點擊行為
-      if (e.target && e.target.closest("button, input, label, a")) {
+      if (
+        e.target &&
+        e.target.closest("button, input, label, a, #piano-keyboard, .piano-cabinet")
+      ) {
         return;
       }
       const now = Date.now();
