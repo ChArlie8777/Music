@@ -32,9 +32,11 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
   user-select: none;
   -webkit-user-select: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
 }
 
-/* 1. 自定義全屏背景圖層：請將背景圖命名為 piano-bg.jpg 放在與 index.html 同目錄 */
+/* 1. 自定義全屏背景圖層 */
 #bg-image-layer {
   position: fixed;
   inset: 0;
@@ -46,6 +48,7 @@ body {
   background-color: #0d1017;
   filter: brightness(0.95) contrast(1.05);
   transition: transform 0.5s ease;
+  pointer-events: none;
 }
 
 /* 半透明黑色遮罩以確保對比度與閱讀清晰度 */
@@ -91,6 +94,8 @@ body {
 
 /* 頂部控制欄 */
 header.top-bar {
+  position: relative;
+  z-index: 50;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -190,6 +195,7 @@ button.btn {
   align-items: center;
   gap: 6px;
   transition: all 0.2s ease;
+  touch-action: manipulation;
 }
 
 button.btn:hover {
@@ -237,16 +243,14 @@ button.btn-record.recording {
   background: var(--danger-red);
 }
 
-/* 中部功能區：快捷跳轉 + 綁定狀態提示 */
-.mid-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  gap: 10px;
-  flex-wrap: wrap;
+button.btn.sustain-active {
+  background: rgba(79, 209, 197, 0.24);
+  border-color: var(--accent-cyan);
+  color: #e6fffa;
+  box-shadow: 0 0 14px rgba(79, 209, 197, 0.35);
 }
 
+/* 音區快速跳轉與綁定狀態提示 */
 .octave-nav {
   display: flex;
   align-items: center;
@@ -273,6 +277,7 @@ button.btn-record.recording {
   font-size: 0.72rem;
   cursor: pointer;
   white-space: nowrap;
+  touch-action: manipulation;
 }
 
 .oct-btn:hover {
@@ -298,6 +303,8 @@ button.btn-record.recording {
 
 /* 鋼琴主舞台區域 */
 .piano-stage {
+  position: relative;
+  z-index: 10;
   width: 100%;
   padding: 10px 16px 18px 16px;
   display: flex;
@@ -330,6 +337,7 @@ button.btn-record.recording {
   overflow-y: hidden;
   padding-bottom: 8px;
   touch-action: pan-x;
+  overscroll-behavior-x: contain;
 }
 
 #piano-scroll-wrapper::-webkit-scrollbar {
@@ -373,6 +381,7 @@ button.btn-record.recording {
   padding-bottom: 10px;
   transition: transform 0.05s ease, background 0.05s ease, box-shadow 0.05s ease;
   z-index: 1;
+  touch-action: none;
 }
 
 .key-white.active {
@@ -400,6 +409,7 @@ button.btn-record.recording {
   padding-bottom: 8px;
   transition: transform 0.05s ease, background 0.05s ease;
   z-index: 2;
+  touch-action: none;
 }
 
 .key-black.active {
@@ -464,7 +474,7 @@ button.btn-record.recording {
   max-height: 60vh;
   border-radius: 14px;
   padding: 14px;
-  z-index: 20;
+  z-index: 50;
   display: none;
   flex-direction: column;
   gap: 10px;
@@ -582,62 +592,4 @@ body.is-mobile .desktop-only {
       display: block;
     }
   }
-}
-
-button.btn.sustain-active {
-  background: rgba(79, 209, 197, 0.24);
-  border-color: var(--accent-cyan);
-  color: #e6fffa;
-  box-shadow: 0 0 14px rgba(79, 209, 197, 0.35);
-}
-
-/* 封鎖手機與平板瀏覽器預設的雙擊放大與捏合縮放 */
-html,
-body,
-#app-container {
-  touch-action: none;
-  overscroll-behavior: none;
-}
-
-/* 只有琴鍵橫向捲動區允許單指左右滑動 */
-#piano-scroll-wrapper {
-  touch-action: pan-x;
-  overscroll-behavior-x: contain;
-}
-
-/* 確保背景圖層、遮罩與粒子畫布絕不攔截點擊 */
-#bg-image-layer,
-#bg-overlay,
-#particle-canvas {
-  pointer-events: none !important;
-  touch-action: none;
-}
-
-/* 確保控制列與按鈕可正常點擊 */
-header.top-bar,
-.controls-group,
-.octave-nav,
-button.btn,
-.oct-btn,
-#recordings-drawer,
-#recordings-drawer * {
-  position: relative;
-  z-index: 50;
-  pointer-events: auto !important;
-  touch-action: manipulation;
-}
-
-/* 確保鋼琴主舞台與黑白琴鍵可正常觸控與快速連點 */
-.piano-stage,
-.piano-cabinet,
-#piano-keyboard,
-.key-white,
-.key-black {
-  position: relative;
-  pointer-events: auto !important;
-  touch-action: manipulation;
-}
-
-.key-black {
-  position: absolute;
 }
